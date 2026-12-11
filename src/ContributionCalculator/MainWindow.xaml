@@ -1,0 +1,138 @@
+﻿<Window x:Class="ContributionCalculator.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="401(k) Contribution Calculator"
+        Icon="app.ico"
+        SizeToContent="WidthAndHeight"
+        ResizeMode="CanMinimize"
+        WindowStartupLocation="CenterScreen"
+        FontSize="14">
+    <Window.Resources>
+        <Style TargetType="GroupBox">
+            <Setter Property="Margin" Value="8" />
+            <Setter Property="Padding" Value="8" />
+        </Style>
+        <Style TargetType="Label">
+            <Setter Property="VerticalAlignment" Value="Center" />
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Width" Value="140" />
+            <Setter Property="Margin" Value="4" />
+            <Setter Property="Padding" Value="2" />
+            <Setter Property="TextAlignment" Value="Right" />
+            <EventSetter Event="TextChanged" Handler="OnInputChanged" />
+            <EventSetter Event="GotKeyboardFocus" Handler="OnTextBoxFocused" />
+        </Style>
+        <Style x:Key="Value" TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center" />
+            <Setter Property="HorizontalAlignment" Value="Right" />
+            <Setter Property="Margin" Value="4" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="8">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto" />
+            <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <GroupBox Header="Inputs" Grid.Row="0" Grid.Column="0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
+                </Grid.RowDefinitions>
+                <Label Grid.Row="0" Content="Max total 401(k) contribution" />
+                <TextBox Grid.Row="0" Grid.Column="1" x:Name="MaxContributionBox" />
+                <Label Grid.Row="1" Content="401(k) contribution YTD" />
+                <TextBox Grid.Row="1" Grid.Column="1" x:Name="ContributedYtdBox" />
+                <Label Grid.Row="2" Content="Remaining paycheck count" />
+                <TextBox Grid.Row="2" Grid.Column="1" x:Name="RemainingPaychecksBox" />
+                <Label Grid.Row="3" Content="Paycheck gross amount" />
+                <TextBox Grid.Row="3" Grid.Column="1" x:Name="PaycheckGrossBox" />
+                <Label Grid.Row="4" Content="Remaining gross bonus expected" />
+                <TextBox Grid.Row="4" Grid.Column="1" x:Name="RemainingBonusBox" />
+            </Grid>
+        </GroupBox>
+
+        <GroupBox Header="Results" Grid.Row="0" Grid.Column="1">
+            <Grid MinWidth="320">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition /><RowDefinition /><RowDefinition />
+                </Grid.RowDefinitions>
+                <Label Grid.Row="0" Content="Amount still available to contribute" />
+                <TextBlock Grid.Row="0" Grid.Column="1" x:Name="RemainingAllowedText" Style="{StaticResource Value}" />
+                <Label Grid.Row="1" Content="Gross amount still to be paid" />
+                <TextBlock Grid.Row="1" Grid.Column="1" x:Name="RemainingGrossText" Style="{StaticResource Value}" />
+                <Label Grid.Row="2" Content="Percentage to reach the max" />
+                <TextBlock Grid.Row="2" Grid.Column="1" x:Name="RequiredPercentText" Style="{StaticResource Value}" FontSize="18" />
+            </Grid>
+        </GroupBox>
+
+        <GroupBox Header="Single percentage" Grid.Row="1" Grid.Column="0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
+                </Grid.RowDefinitions>
+                <Label Grid.Row="0" Content="Percentage" />
+                <TextBox Grid.Row="0" Grid.Column="1" x:Name="SinglePercentBox" />
+                <Label Grid.Row="1" Content="Withheld from paychecks" />
+                <TextBlock Grid.Row="1" Grid.Column="1" x:Name="SinglePaycheckText" Style="{StaticResource Value}" />
+                <Label Grid.Row="2" Content="Withheld from bonus" />
+                <TextBlock Grid.Row="2" Grid.Column="1" x:Name="SingleBonusText" Style="{StaticResource Value}" />
+                <Label Grid.Row="3" Content="Total withheld" />
+                <TextBlock Grid.Row="3" Grid.Column="1" x:Name="SingleTotalText" Style="{StaticResource Value}" />
+                <TextBlock Grid.Row="4" Grid.ColumnSpan="2" x:Name="SingleDifferenceText" Style="{StaticResource Value}" />
+            </Grid>
+        </GroupBox>
+
+        <GroupBox Header="Two percentages" Grid.Row="1" Grid.Column="1">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                <Grid.RowDefinitions>
+                    <RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition /><RowDefinition />
+                    <RowDefinition /><RowDefinition /><RowDefinition />
+                </Grid.RowDefinitions>
+                <Label Grid.Row="0" Content="Percentage 1" />
+                <TextBox Grid.Row="0" Grid.Column="1" x:Name="FirstPercentBox" />
+                <Label Grid.Row="1" Content="Paychecks at percentage 1" />
+                <TextBox Grid.Row="1" Grid.Column="1" x:Name="FirstPaycheckCountBox" />
+                <Label Grid.Row="2" x:Name="SecondPercentLabel" Content="Percentage 2" />
+                <TextBox Grid.Row="2" Grid.Column="1" x:Name="SecondPercentBox" />
+                <StackPanel Grid.Row="3" Grid.ColumnSpan="2" Orientation="Horizontal" Margin="4">
+                    <TextBlock Text="Bonus uses:" VerticalAlignment="Center" Margin="0,0,8,0" />
+                    <RadioButton x:Name="BonusFirstRadio" Content="Percentage 1" IsChecked="True" Margin="0,0,12,0"
+                                 VerticalContentAlignment="Center" Checked="OnInputChanged" />
+                    <RadioButton x:Name="BonusSecondRadio" Content="Percentage 2"
+                                 VerticalContentAlignment="Center" Checked="OnInputChanged" />
+                </StackPanel>
+                <Label Grid.Row="4" Content="Withheld from paychecks" />
+                <TextBlock Grid.Row="4" Grid.Column="1" x:Name="SplitPaycheckText" Style="{StaticResource Value}" />
+                <Label Grid.Row="5" Content="Withheld from bonus" />
+                <TextBlock Grid.Row="5" Grid.Column="1" x:Name="SplitBonusText" Style="{StaticResource Value}" />
+                <Label Grid.Row="6" Content="Total withheld" />
+                <TextBlock Grid.Row="6" Grid.Column="1" x:Name="SplitTotalText" Style="{StaticResource Value}" />
+                <TextBlock Grid.Row="7" Grid.ColumnSpan="2" x:Name="SplitDifferenceText" Style="{StaticResource Value}" />
+            </Grid>
+        </GroupBox>
+    </Grid>
+</Window>
